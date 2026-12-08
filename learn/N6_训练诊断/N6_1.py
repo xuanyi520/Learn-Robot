@@ -188,3 +188,13 @@ def healthy():
           f"验证准确率 {(model(Xvt).argmax(1) == yvt).float().mean():.3f}")
 
 healthy()
+
+print("=" * 64)
+print("判据：学习率上限是 2/lambda，用二次损失验证")
+
+lam = 100.0
+for lr in [0.005, 0.01, 0.019, 0.021]:
+    w = 1.0
+    for _ in range(30):
+        w = w - lr * lam * w          # L(w) = lam/2 * w^2 的梯度下降
+    print(f"lam={lam}  lr={lr:<6}  1-lr*lam={1 - lr * lam:+.3f}  30 步后 w={w:.3e}")
