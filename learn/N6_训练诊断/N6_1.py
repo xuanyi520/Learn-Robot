@@ -61,9 +61,8 @@ def case1():
     print("    -> 现象：loss 降不下去，准确率卡在随机水平")
 
     print("    检测：打乱前后分别算特征与标签的相关系数")
-    Xo, yo = make_data()
-    r_before = np.corrcoef(Xo[:, 0], yo)[0, 1]
-    r_after = np.corrcoef(X_shuf[:, 0], y)[0, 1]
+    r_before = np.corrcoef(X[:, 0], y)[0, 1]        # 同一份数据，打乱之前
+    r_after = np.corrcoef(X_shuf[:, 0], y)[0, 1]    # 同一份数据，打乱之后
     print(f"      打乱前 corr(x0, y) = {r_before:+.3f}")
     print(f"      打乱后 corr(x0, y) = {r_after:+.3f}")
     print("      相关性掉到 0 -> 特征和标签对不上，定位成功")

@@ -101,25 +101,20 @@ def train(lr, steps=2000, seed=0):
         loss.backward()
         opt.step()
         losses.append(loss.item())
-    return losses
+    return model, losses
 
 
-losses = train(0.1)
+model, losses = train(0.1)
 print(f"lr=0.1  初始 loss {losses[0]:.6f}  ->  2000 步后 {losses[-1]:.6f}")
 print(f"        前 100 步下降比例 {losses[0] / losses[99]:.2f} 倍")
-print(f"        最终预测与真值最大误差：", end="")
-model = make_model()
-opt = torch.optim.SGD(model.parameters(), lr=0.1)
+
+# 训练集上的最大误差。注意目标里本身带了 sigma=0.05 的噪声，
+# 所以这个数不可能降到 0，它衡量的是「拟合噪声的能力」，不是真值偏差。
 x = torch.tensor(x_np, dtype=torch.float32)
 t = torch.tensor(t_np, dtype=torch.float32)
-for _ in range(2000):
-    opt.zero_grad()
-    loss = torch.nn.functional.mse_loss(model(x), t)
-    loss.backward()
-    opt.step()
 with torch.no_grad():
     err = (model(x) - t).abs().max().item()
-print(f"{err:.4f}")
+print(f"        训练集上最大误差 {err:.4f}（目标含 0.05 噪声）")
 
 
 # ════════════ 实验 4：学习率选错会怎样 ════════════
@@ -127,7 +122,7 @@ print("=" * 60)
 print("实验 4：同一个网络，三个学习率")
 
 for lr in [1e-3, 1e-1, 1.0]:
-    ls = train(lr, steps=300)
+    _, ls = train(lr, steps=300)
     head = f"{ls[0]:.4f} -> {ls[99]:.4f} -> {ls[-1]:.4f}"
     status = "发散" if not np.isfinite(ls[-1]) or ls[-1] > ls[0] else "收敛"
     print(f"lr={lr:>6}   loss: {head}   {status}")

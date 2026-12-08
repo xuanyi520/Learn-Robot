@@ -25,7 +25,7 @@ print(f"当前姿态 q1={q1}, q2={q2}")
 print(f"雅可比 J:\n{J}\n")
 
 #只让关节1转1°
-dq1 = np.radians(1.0)
+dq1 = np.radians(1.0)  
 #转之前
 p0 = fk_hand(q1, q2) 
 #转之后
