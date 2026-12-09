@@ -28,3 +28,6 @@ mjmodel.xml
 
 # 截图
 screenshot.png
+
+# 外部模型仓库（U 模块用，约 38MB，不进仓库）
+代码/external/
