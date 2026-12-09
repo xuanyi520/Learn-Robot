@@ -1,6 +1,3 @@
-import errno
-from math import e
-
 import numpy as np
 
 L1 = 0.3
@@ -25,7 +22,7 @@ def jac(q):
 def dls_step(q, target, lam):
     err = target - fk(q)
     J = jac(q)
-    dq = J.T @ np.linalg.solve(J @ J.T + lam**2 * np.eye(2), e)
+    dq = J.T @ np.linalg.solve(J @ J.T + lam**2 * np.eye(2), err)
     return dq, err
 
 q = np.array([0.3, -0.5])
