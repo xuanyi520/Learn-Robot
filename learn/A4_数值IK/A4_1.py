@@ -190,7 +190,7 @@ data = mujoco.MjData(model)
 tip_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_SITE, "tip")
 
 config = mink.Configuration(model)
-config.q[:] = [0.0, -1.0]
+config.update(q=np.array([0.0, -1.0]))
 mujoco.mj_forward(model, config.data)
 
 task = mink.FrameTask(
