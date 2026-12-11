@@ -29,6 +29,8 @@ q = np.array([0.3, -0.5])
 target = np.array([0.2, -0.4])
 dq, err = dls_step(q, target, lam=0.05)
 
+#np.round(x, 4) = 把 x 里每个数四舍五入，保留 4 位小数。第二个参数就是保留几位
 print("当前末端 =", np.round(fk(q), 4))
+#np.linalg.norm(err) 是向量 err 的长度，乘 1000 是把「米」换成「毫米」
 print("误差     =", np.round(err, 4), " 长度", round(np.linalg.norm(err) * 1000, 1), "毫米")
 print("关节增量 =", np.round(dq, 4))

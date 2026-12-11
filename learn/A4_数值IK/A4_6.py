@@ -45,6 +45,7 @@ for k in range(n_steps):
     #mink处理3d，平面任务把y固定为0
     task.set_target(mink.SE3.from_translation(np.array([target[0], 0.0, target[1]])))
     for _ in range(20):
+        #每调用一次solve_ik就会让mink看一下现在在哪里，更新config，用算好的task来定目标位置，从而实现err的更新
         velocity = mink.solve_ik(config, [task], dt, solver="daqp",
                                  damping=1e-3, limits=Limits)
         config.integrate_inplace(velocity, dt)
